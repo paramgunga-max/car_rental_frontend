@@ -1,0 +1,256 @@
+<div class="container my-5">
+  <h2 class="text-center mb-4 text-accent">Vehicle Management</h2>
+
+  <!-- Search -->
+  <div class="mb-3 text-center">
+    <input
+      type="text"
+      placeholder="Search by brand or model"
+      class="form-control w-50 mx-auto"
+      [(ngModel)]="searchText"
+      name="searchText"
+    />
+  </div>
+
+  @if (loading()) {
+    <div class="text-center text-muted">
+      <i class="fa fa-spinner fa-spin"></i> Loading vehicles...
+    </div>
+  } @else {
+    <div class="row g-4">
+      <!-- Vehicle List -->
+      <div class="col-lg-8">
+        <div class="card shadow-lg border-0 rounded-4">
+          <div
+            class="card-header bg-gradient text-white d-flex justify-content-between align-items-center"
+          >
+            <h5 style="color: black" class="card-title mb-0">
+              <i class="fa fa-car"></i> Vehicle List
+            </h5>
+            <button
+              class="btn btn-sm"
+              style="background-color: #44444e; color: #fff"
+              (click)="deleteSelected()"
+              [disabled]="selectedCars().length === 0"
+            >
+              <i class="fa fa-trash"></i> Delete Selected
+            </button>
+          </div>
+
+          <div class="card-body table-responsive">
+            <table class="table table-hover align-middle">
+              <thead class="table-light">
+                <tr>
+                  <th>
+                    <input type="checkbox" (change)="toggleSelectAll($event)" />
+                  </th>
+                  <th>Brand</th>
+                  <th>Model</th>
+                  <th>Year</th>
+                  <th>Color</th>
+                  <th>Rate</th>
+                  <th>Reg No</th>
+                  <th>Actions</th>
+                </tr>
+              </thead>
+              <tbody>
+                @for (item of carList(); track $index) {
+                  @if (
+                    item.brand.toLowerCase().includes(searchText().toLowerCase()) ||
+                    item.model.toLowerCase().includes(searchText().toLowerCase())
+                  ) {
+                    <tr>
+                      <td>
+                        <input
+                          type="checkbox"
+                          [checked]="selectedCars().includes(item.carId)"
+                          (change)="toggleSelection(item.carId)"
+                        />
+                      </td>
+                      <td>{{ item.brand | titlecase }}</td>
+                      <td>{{ item.model | titlecase }}</td>
+                      <td>{{ item.year }}</td>
+                      <td>{{ item.color }}</td>
+                      <td>{{ item.dailyRate | currencyformat }}</td>
+                      <td>{{ item.regNo }}</td>
+                      <td>
+                        <button
+                          class="btn btn-sm me-1"
+                          style="background-color: #d3dad9; color: #000"
+                          (click)="onEdit(item)"
+                        >
+                          <i class="fa fa-edit"></i>
+                        </button>
+                        <button
+                          class="btn btn-sm"
+                          style="background-color: #44444e; color: #fff"
+                          (click)="onDeleteCarById(item.carId)"
+                        >
+                          <i class="fa fa-trash"></i>
+                        </button>
+                      </td>
+                    </tr>
+                  }
+                }
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+
+      <!-- Add / Edit Form -->
+      <div class="col-lg-4">
+        <div class="card shadow-lg border-0 rounded-4">
+          <div class="card-header bg-gradient text-white">
+            <h5 style="color: black" class="card-title mb-0">
+              <i class="fa fa-plus"></i> Add / Edit Vehicle
+            </h5>
+          </div>
+
+          <div class="card-body">
+            <form #carForm="ngForm" novalidate>
+              <div
+                class="mb-3"
+                [ngClass]="{ 'has-error': brand.invalid && brand.touched, 'has-success': brand.valid }"
+              >
+                <label class="form-label">Brand <span class="text-danger">*</span></label>
+                <input
+                  type="text"
+                  [(ngModel)]="newCarObj().brand"
+                  name="brand"
+                  required
+                  class="form-control"
+                  #brand="ngModel"
+                />
+                <small class="error-text" *ngIf="brand.invalid && brand.touched">Brand is required.</small>
+              </div>
+
+              <div
+                class="mb-3"
+                [ngClass]="{ 'has-error': model.invalid && model.touched, 'has-success': model.valid }"
+              >
+                <label class="form-label">Model <span class="text-danger">*</span></label>
+                <input
+                  type="text"
+                  [(ngModel)]="newCarObj().model"
+                  name="model"
+                  required
+                  class="form-control"
+                  #model="ngModel"
+                />
+                <small class="error-text" *ngIf="model.invalid && model.touched">Model is required.</small>
+              </div>
+
+              <div
+                class="mb-3"
+                [ngClass]="{ 'has-error': year.invalid && year.touched, 'has-success': year.valid }"
+              >
+                <label class="form-label">Year <span class="text-danger">*</span></label>
+                <input
+                  type="number"
+                  [(ngModel)]="newCarObj().year"
+                  name="year"
+                  required
+                  min="1990"
+                  max="2025"
+                  class="form-control"
+                  #year="ngModel"
+                />
+                <small class="error-text" *ngIf="year.errors?.['required'] && year.touched">Year is required.</small>
+                <small class="error-text" *ngIf="year.errors?.['min'] || year.errors?.['max']">
+                  Year must be between 1969 and 2025.
+                </small>
+              </div>
+
+              <div
+                class="mb-3"
+                [ngClass]="{ 'has-error': color.invalid && color.touched, 'has-success': color.valid }"
+              >
+                <label class="form-label">Color <span class="text-danger">*</span></label>
+                <input
+                  type="text"
+                  [(ngModel)]="newCarObj().color"
+                  name="color"
+                  required
+                  class="form-control"
+                  #color="ngModel"
+                />
+                <small class="error-text" *ngIf="color.invalid && color.touched">Color is required.</small>
+              </div>
+
+              <div
+                class="mb-3"
+                [ngClass]="{
+                  'has-error': dailyRate.invalid && dailyRate.touched,
+                  'has-success': dailyRate.valid
+                }"
+              >
+                <label class="form-label">Daily Rate (Rs) <span class="text-danger">*</span></label>
+                <input
+                  type="number"
+                  [(ngModel)]="newCarObj().dailyRate"
+                  name="dailyRate"
+                  required
+                  min="1"
+                  class="form-control"
+                  #dailyRate="ngModel"
+                />
+                <small class="error-text" *ngIf="dailyRate.errors?.['required'] && dailyRate.touched">
+                  Daily rate is required.
+                </small>
+                <small class="error-text" *ngIf="dailyRate.errors?.['min']">Must be greater than 0.</small>
+              </div>
+
+              <div
+                class="mb-3"
+                [ngClass]="{ 'has-error': regNo.invalid && regNo.touched, 'has-success': regNo.valid }"
+              >
+                <label class="form-label">Reg No <span class="text-danger">*</span></label>
+                <input type="text" [(ngModel)]="newCarObj().regNo" name="regNo" required pattern="^[A-Za-z0-9- ]+$" class="form-control"
+                  #regNo="ngModel" />
+                <small class="error-text" *ngIf="regNo.errors?.['required'] && regNo.touched">
+                  Reg No is required.
+                </small>
+                <small class="error-text" *ngIf="regNo.errors?.['pattern']">
+                  Only letters, numbers, hyphens, and spaces are allowed.
+                </small>
+              </div>
+
+              @if (newCarObj().carId == 0) {
+                <button
+                  type="button"
+                  (click)="onSaveCar()"
+                  class="btn w-100 mt-3"
+                  style="background-color: #d3dad9; color: #000"
+                  [disabled]="carForm.invalid"
+                >
+                  <i class="fa fa-save"></i> Save Vehicle
+                </button>
+              } @else {
+                <div class="d-flex gap-2 mt-3">
+                  <button
+                    type="button"
+                    (click)="onUpdateCar()"
+                    class="btn flex-grow-1"
+                    style="background-color: #d3dad9; color: #000"
+                    [disabled]="carForm.invalid"
+                  >
+                    <i class="fa fa-save"></i> Update Vehicle
+                  </button>
+                  <button
+                    type="button"
+                    (click)="onCancelEdit()"
+                    class="btn flex-grow-1"
+                    style="background-color: #44444e; color: #fff"
+                  >
+                    <i class="fa fa-times"></i> Cancel
+                  </button>
+                </div>
+              }
+            </form>
+          </div>
+        </div>
+      </div>
+    </div>
+  }
+</div>

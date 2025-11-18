@@ -1,0 +1,167 @@
+/* --- Body & Fonts --- */
+body {
+  background: #D3DAD9;
+  font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+  color: #37353E;
+  margin: 0;
+  padding: 0;
+}
+
+/* --- Headings --- */
+h2 {
+  font-weight: 700;
+  color: #44444E;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+}
+
+/* --- Booking Cards --- */
+.booking-card {
+  background: #fff;
+  border-radius: 12px;
+  box-shadow: 0 4px 12px rgba(0,0,0,0.05);
+  transition: all 0.3s ease;
+}
+
+.booking-card:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 8px 20px rgba(0,0,0,0.1);
+}
+
+.booking-card .card-header {
+  font-weight: 600;
+  background: #44444E;
+  color: #F4F4F4;
+  border-top-left-radius: 12px;
+  border-top-right-radius: 12px;
+}
+
+/* --- Card Body --- */
+.booking-card .card-body h6,
+.booking-card .card-body p {
+  margin-bottom: 0.4rem;
+  font-size: 0.95rem;
+  color: #37353E;
+}
+
+.booking-card .card-body i {
+  color: #715A5A;
+  margin-right: 6px;
+}
+
+/* --- Form Inputs --- */
+.form-control, .form-select {
+  border-radius: 8px;
+  border: 1px solid #ccc;
+  padding: 8px 12px;
+  transition: all 0.3s;
+}
+
+.form-control:focus, .form-select:focus {
+  border-color: #44444E;
+  box-shadow: 0 0 8px rgba(68,68,78,0.2);
+  background: #fff;
+}
+
+/* --- Buttons --- */
+.btn-save {
+  background: #44444E;
+  color: #F4F4F4;
+  font-weight: 600;
+  border-radius: 8px;
+  padding: 8px 12px;
+  transition: all 0.3s;
+}
+
+.btn-save:hover {
+  background: #37353E;
+}
+
+.btn-edit {
+  background: #5A5A6A;
+  color: #F4F4F4;
+  border-radius: 6px;
+  font-size: 0.85rem;
+  padding: 4px 10px;
+  display: flex;
+  align-items: center;
+}
+
+.btn-edit:hover {
+  background: #44444E;
+}
+
+.btn-edit i {
+  color: #F4F4F4;
+  margin-right: 4px;
+}
+
+.btn-delete {
+  background: #B45A5A;
+  color: #F4F4F4;
+  border-radius: 6px;
+  font-size: 0.85rem;
+  padding: 4px 10px;
+  display: flex;
+  align-items: center;
+}
+
+.btn-delete:hover {
+  background: #A13F3F;
+}
+
+.btn-delete i {
+  color: #F4F4F4;
+  margin-right: 4px;
+}
+
+/* --- Loader --- */
+.text-muted {
+  font-size: 1rem;
+}
+.booking-card {
+  border-radius: 10px;
+  box-shadow: 0 4px 12px rgba(0,0,0,0.05);
+  transition: transform 0.2s;
+}
+
+.booking-card:hover {
+  transform: translateY(-3px);
+}
+
+.btn-edit {
+  background-color: #0d6efd; color: #fff; border: none; padding: 0.4rem 0.8rem; border-radius: 5px;
+}
+.btn-delete {
+  background-color: #dc3545; color: #fff; border: none; padding: 0.4rem 0.8rem; border-radius: 5px;
+}
+
+.autocomplete-list {
+  position: absolute;
+  top: 100%;
+  left: 0;
+  right: 0;
+  max-height: 140px;
+  overflow-y: auto;
+  background: #fff;
+  border: 1px solid #ccc;
+  border-top: none;
+  border-radius: 0 0 6px 6px;
+  z-index: 10;
+  list-style: none;
+  padding: 0;
+  margin: 0;
+}
+
+.autocomplete-list li {
+  padding: 0.5rem;
+  cursor: pointer;
+}
+
+.autocomplete-list li:hover {
+  background-color: #f0f0f0;
+}
+
+.form-control, .form-select {
+  border-radius: 6px;
+}

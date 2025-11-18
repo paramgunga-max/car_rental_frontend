@@ -1,0 +1,101 @@
+<div class="container my-5">
+  <h2 class="text-center mb-5">Car Booking</h2>
+
+  <div *ngIf="loading(); else bookingContent" class="text-center text-muted">
+    <i class="fa fa-spinner fa-spin"></i> Loading...
+  </div>
+
+  <ng-template #bookingContent>
+    <div class="row g-4">
+
+      <!-- Booking List -->
+      <div class="col-lg-8">
+        <div class="row g-3">
+          <div class="col-md-6" *ngFor="let item of bookingList()">
+            <div class="card booking-card">
+              <div class="card-header">Booking #{{ item.bookingID }}</div>
+              <div class="card-body">
+                <h6>{{ item.customerName | uppercase }}</h6>
+                <p>{{ item.customerCity | city }}</p>
+                <p>{{ item.mobilePhone }}</p>
+                <p>{{ item.email }}</p>
+                <p>Car ID: {{ item.carId }}</p>
+                <p>{{ item.bookingDate | dateFormat }}</p>
+                <p>Discount: {{ item.discount }}%</p>
+                <p>Total: {{ item.totalBillAmount | currency:'MUR' }}</p>
+                <div class="d-flex justify-content-between mt-3">
+                  <button class="btn btn-edit" (click)="onEdit(item)">Edit</button>
+                  <button class="btn btn-delete" (click)="onDelete(item.bookingID)">Delete</button>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Booking Form -->
+      <div class="col-lg-4">
+        <div class="card booking-card">
+          <div class="card-header">Add / Edit Booking</div>
+          <div class="card-body">
+            <form [formGroup]="bookingForm">
+
+              <!-- Customer Name with autocomplete -->
+              <div class="mb-2 position-relative">
+                <input type="text" class="form-control" placeholder="Customer Name"
+                       formControlName="customerName" autocomplete="off"
+                       #inputField (keydown)="onArrowKey($event)">
+                <ul *ngIf="filteredCustomers().length" class="autocomplete-list">
+                  <li *ngFor="let c of filteredCustomers()" (click)="selectCustomer(c)">
+                    {{ c.name }} - {{ c.city }}
+                  </li>
+                </ul>
+              </div>
+
+              <input type="text" class="form-control mb-2" placeholder="City"
+                     formControlName="customerCity" #inputField (keydown)="onArrowKey($event)">
+
+              <input type="text" class="form-control mb-2" placeholder="Mobile No"
+                     formControlName="mobilePhone" #inputField (keydown)="onArrowKey($event)">
+
+              <input type="email" class="form-control mb-2" placeholder="Email"
+                     formControlName="email" #inputField (keydown)="onArrowKey($event)">
+
+              <select class="form-select mb-2" formControlName="carId" #inputField (keydown)="onArrowKey($event)">
+                <option value="" disabled hidden>Select Car</option>
+                <option *ngFor="let car of carList()" [value]="car.carId">{{ car.brand }} ({{ car.regNo }})</option>
+              </select>
+
+              <input type="date" class="form-control mb-2" formControlName="bookingDate"
+                     [min]="minDate" #inputField (keydown)="onArrowKey($event)" (change)="onBookingDateChange($event)">
+
+              <small class="text-danger d-block mb-2">
+                Booked Dates: {{ unavailableDates.join(', ') }}
+              </small>
+
+              <input type="number" class="form-control mb-2" placeholder="Discount %"
+                     formControlName="discount" #inputField (keydown)="onArrowKey($event)">
+
+              <input type="text" class="form-control mb-2" [value]="totalBillAmount() | currency:'MUR'" readonly>
+
+              <div *ngIf="!editing(); else editButtons">
+                <button type="button" class="btn btn-primary w-100"
+                        (click)="onSave()" [disabled]="bookingForm.invalid">Save Booking</button>
+              </div>
+
+              <ng-template #editButtons>
+                <div class="d-flex gap-2">
+                  <button type="button" class="btn btn-success flex-grow-1"
+                          (click)="onUpdate()" [disabled]="bookingForm.invalid">Update</button>
+                  <button type="button" class="btn btn-secondary flex-grow-1" (click)="onCancel()">Cancel</button>
+                </div>
+              </ng-template>
+
+            </form>
+          </div>
+        </div>
+      </div>
+      
+    </div>
+  </ng-template>
+</div>

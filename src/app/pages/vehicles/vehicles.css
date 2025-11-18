@@ -1,0 +1,173 @@
+:root {
+  --clr-dark-bg: #0f2027;
+  --clr-mid-dark: #203a43;
+  --clr-accent: #2c5364;
+  --clr-white: #ffffff;
+  --clr-light-input: #f8f9fa;
+  --clr-footer-text: #777777;
+  --clr-danger: #d9534f;
+  --clr-success: #28a745;
+}
+
+body {
+  background: linear-gradient(135deg, var(--clr-dark-bg), var(--clr-mid-dark), var(--clr-accent));
+  font-family: 'Poppins', sans-serif;
+  color: var(--clr-accent);
+}
+
+h2.text-accent {
+  color: var(--clr-accent);
+  font-weight: 600;
+}
+
+.card {
+  border-radius: 20px;
+  animation: fadeIn 0.8s ease forwards;
+  box-shadow: 0 4px 20px rgba(0,0,0,0.1);
+  transition: transform 0.3s, box-shadow 0.3s;
+}
+
+.card:hover {
+  transform: translateY(-5px);
+  box-shadow: 0 10px 25px rgba(0,0,0,0.2);
+}
+
+.card-header {
+  background: linear-gradient(135deg, var(--clr-accent), var(--clr-mid-dark));
+  color: var(--clr-white);
+  font-weight: 600;
+  border-top-left-radius: 20px;
+  border-top-right-radius: 20px;
+}
+
+.table-hover tbody tr:hover {
+  background-color: rgba(44, 83, 100, 0.1);
+  transition: background-color 0.3s ease;
+}
+
+.table th, .table td {
+  vertical-align: middle;
+}
+
+.form-control {
+  border-radius: 12px;
+  padding: 10px 15px;
+  background: var(--clr-white);
+  box-shadow: inset 0 2px 5px rgba(0,0,0,0.05);
+  transition: all 0.3s ease;
+}
+
+.form-control:focus {
+  border-color: var(--clr-accent);
+  box-shadow: 0 0 12px rgba(44,83,100,0.3);
+}
+
+.btn-primary, .btn-login {
+  background: linear-gradient(135deg, var(--clr-accent), var(--clr-mid-dark));
+  border: none;
+  color: var(--clr-white);
+  border-radius: 30px;
+  padding: 12px;
+  font-weight: 500;
+  box-shadow: 0 6px 15px rgba(0,0,0,0.25);
+  transition: all 0.3s ease;
+}
+
+.btn-primary:hover, .btn-login:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 10px 20px rgba(0,0,0,0.3);
+}
+
+.btn-edit {
+  background-color: var(--clr-accent);
+  border: none;
+  color: var(--clr-white);
+  border-radius: 8px;
+  padding: 6px 10px;
+  transition: 0.3s;
+}
+
+.btn-edit:hover {
+  background-color: #1c6a86;
+  transform: scale(1.05);
+}
+
+.btn-delete {
+  background-color: var(--clr-danger);
+  border: none;
+  color: #fff;
+  border-radius: 8px;
+  padding: 6px 10px;
+  transition: 0.3s;
+}
+
+.btn-delete:hover {
+  background-color: #c9302c;
+  transform: scale(1.05);
+}
+
+input.form-control, select.form-select {
+  border-radius: 12px;
+  padding: 10px 15px;
+  margin-bottom: 10px;
+  box-shadow: inset 0 2px 5px rgba(0,0,0,0.05);
+}
+
+input::placeholder, select::placeholder {
+  color: #999;
+}
+
+.animate-slide {
+  animation: fadeIn 0.8s ease forwards;
+}
+
+@keyframes fadeIn {
+  0% { opacity: 0; transform: translateY(20px);}
+  100% { opacity: 1; transform: translateY(0);}
+}
+/* --- Validation visuals --- */
+.has-error .form-control {
+  border: 2px solid #dc3545 !important;
+  animation: shake 0.2s;
+}
+
+.has-success .form-control {
+  border: 2px solid #198754 !important;
+}
+
+.error-text {
+  color: #dc3545;
+  font-size: 0.85rem;
+  margin-top: 3px;
+  display: block;
+}
+
+/* --- Shake animation --- */
+@keyframes shake {
+  0% { transform: translateX(0); }
+  25% { transform: translateX(-2px); }
+  50% { transform: translateX(2px); }
+  75% { transform: translateX(-2px); }
+  100% { transform: translateX(0); }
+}
+
+/* --- Disabled button style --- */
+button[disabled] {
+  opacity: 0.6;
+  cursor: not-allowed;
+}
+
+/* --- Optional: nicer card look --- */
+.card {
+  border-radius: 16px !important;
+  overflow: hidden;
+}
+
+.card-header {
+  background: linear-gradient(90deg, #e2e2e2, #fafafa);
+  font-weight: 600;
+}
+
+.table thead th {
+  background-color: #f8f9fa;
+}

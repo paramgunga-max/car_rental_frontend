@@ -1,0 +1,57 @@
+body {
+    background-color: #F4F4F4;
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+}
+
+h2, h4 {
+    font-weight: 700;
+}
+
+.card {
+    border-radius: 15px;
+    transition: transform 0.3s, box-shadow 0.3s;
+}
+
+.card:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 15px 30px rgba(0,0,0,0.15);
+}
+
+.stat-card h2 {
+    font-size: 2.5rem;
+    margin-top: 10px;
+}
+
+.booking-card p i {
+    color: #44444E;
+    margin-right: 5px;
+}
+.dashboard-container .metric-card,
+.dashboard-container .chart-card,
+.dashboard-container .booking-card {
+  padding: 1.3rem;          /* more space inside */
+  min-height: 120px;        /* taller cards */
+  border-radius: 12px;      /* slightly rounded corners */
+  box-shadow: 0 4px 12px rgba(0,0,0,0.1); /* subtle shadow */
+  font-size: 1rem;          /* base font size */
+}
+
+.dashboard-container .metric-card h2 {
+  font-size: 2.5rem;       /* bigger number display */
+  margin: 0.5rem 0 0 0;
+}
+
+.dashboard-container .chart-card {
+  min-height: 250px;       /* taller chart card */
+}
+
+.dashboard-container .booking-card {
+  min-height: 200px;       /* taller booking cards */
+  font-size: 0.95rem;      /* slightly larger text */
+}
+
+.dashboard-container .section-title {
+  margin-top: 2rem;
+  margin-bottom: 1rem;
+  font-size: 1.5rem;
+}

@@ -1,0 +1,52 @@
+<nav class="navbar navbar-expand-sm navbar-dark" style="background: linear-gradient(90deg, #37353E, #44444E); padding: 0.75rem 1.5rem; box-shadow: 0 4px 10px rgba(0,0,0,0.15);">
+  <div class="container-fluid" style="display: flex; justify-content: space-between; align-items: center;">
+    <!-- Brand far left -->
+    <a class="navbar-brand" routerLink="/dashboard" style="font-weight: 700; color: #D3DAD9; letter-spacing: 1px;">Car Rental</a>
+
+    <!-- Navigation links far right -->
+    <ul class="navbar-nav" style="display: flex; gap: 1rem;">
+      <li class="nav-item">
+        <a class="nav-link" routerLink="/dashboard" style="color: #D3DAD9; font-weight: 500; transition: all 0.3s;">Dashboard</a>
+      </li>
+      <li class="nav-item">
+        <a class="nav-link" routerLink="/vehicles" style="color: #D3DAD9; font-weight: 500; transition: all 0.3s;">Vehicles</a>
+      </li>
+      <li class="nav-item">
+        <a class="nav-link" routerLink="/booking" style="color: #D3DAD9; font-weight: 500; transition: all 0.3s;">Booking</a>
+      </li>
+      <li class="nav-item">
+        <a class="nav-link" routerLink="/customer" style="color: #D3DAD9; font-weight: 500; transition: all 0.3s;">Customer</a>
+      </li>
+    </ul>
+  </div>
+</nav>
+
+<router-outlet></router-outlet>
+
+<style>
+  /* Navbar hover effects */
+  .nav-link:hover:not(.disabled) {
+    color: #F3F8FF !important;
+    text-shadow: 0 0 5px rgba(255, 204, 51, 0.7);
+  }
+
+  /* Smooth transitions */
+  .nav-link, .navbar-brand {
+    transition: color 0.3s ease, text-shadow 0.3s ease;
+  }
+
+  /* Minimal body styling */
+  body {
+    margin: 0;
+    padding: 0;
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    background-color: #F4F4F4;
+    color: #37353E;
+  }
+
+  /* Responsive container spacing */
+  .container-fluid {
+    max-width: 1200px;
+    margin: 0 auto;
+  }
+</style>

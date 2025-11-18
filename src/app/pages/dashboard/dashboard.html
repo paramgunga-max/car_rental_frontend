@@ -1,0 +1,74 @@
+<div class="dashboard-container container my-5">
+
+  <!-- Header -->
+  <div class="d-flex justify-content-between align-items-center mb-4">
+    <h2 class="dashboard-title">Car Rental Dashboard</h2>
+    <div>
+      <button class="btn btn-primary me-2" style='background-color: #44444E;' (click)="addVehicle()">
+        <i class="fa fa-car"></i> Add Vehicle
+      </button>
+      <button class="btn btn-warning" style='background-color: #D3DAD9;' (click)="addBooking()">
+        <i class="fa fa-plus"></i> Add Booking
+      </button>
+    </div>
+  </div>
+
+  <!-- Metrics -->
+  <div class="row g-4 mb-4">
+    <div class="col-md-3">
+      <div class="card metric-card text-center">
+        <h5>Total Vehicles</h5>
+        <h2>{{ totalVehicles() }}</h2>
+      </div>
+    </div>
+    <div class="col-md-3">
+      <div class="card metric-card text-center">
+        <h5>Available Vehicles</h5>
+        <h2>{{ availableVehicles() }}</h2>
+      </div>
+    </div>
+    <div class="col-md-3">
+      <div class="card metric-card text-center">
+        <h5>Total Bookings</h5>
+        <h2>{{ totalBookings() }}</h2>
+      </div>
+    </div>
+    <div class="col-md-3">
+      <div class="card metric-card text-center">
+        <h5>Total Revenue</h5>
+        <h2>{{ totalRevenue() | currency:'MUR' }}</h2>
+      </div>
+    </div>
+  </div>
+
+  <!-- Revenue Chart -->
+  <div class="card chart-card mb-4">
+    <div class="card-header">
+      <h5><i class="fa fa-line-chart"></i> Revenue Over Time</h5>
+    </div>
+    <div class="card-body">
+      <canvas id="revenueChart" height="150"></canvas>
+    </div>
+  </div>
+
+  <!-- Recent Bookings -->
+  <h4 class="section-title">Recent Bookings</h4>
+  <div class="row g-3">
+    <div class="col-md-4" *ngFor="let item of bookingList()">
+      <div class="card booking-card">
+        <div class="card-header">
+          Booking ID: {{ item.bookingID }}
+        </div>
+        <div class="card-body">
+          <p><i class="fa fa-user"></i> {{ item.customerName }}</p>
+          <p><i class="fa fa-map-marker"></i> {{ item.customerCity }}</p>
+          <p><i class="fa fa-phone"></i> {{ item.mobilePhone }}</p>
+          <p><i class="fa fa-envelope"></i> {{ item.email }}</p>
+          <p><i class="fa fa-car"></i> Car ID: {{ item.carId }}</p>
+          <p><i class="fa fa-calendar"></i> Date: {{ item.bookingDate | date:'mediumDate' }}</p>
+          <p><i class="fa fa-money"></i> Total: {{ item.totalBillAmount | currency:'MUR' }}</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
