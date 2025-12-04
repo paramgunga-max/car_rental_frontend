@@ -34,6 +34,7 @@ h2, h4 {
   border-radius: 12px;      /* slightly rounded corners */
   box-shadow: 0 4px 12px rgba(0,0,0,0.1); /* subtle shadow */
   font-size: 1rem;          /* base font size */
+  
 }
 
 .dashboard-container .metric-card h2 {

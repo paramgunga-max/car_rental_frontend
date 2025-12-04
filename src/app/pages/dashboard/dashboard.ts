@@ -37,6 +37,9 @@ export class Dashboard implements OnInit {
   addBooking() {
     this.router.navigate(['/booking']);
   }
+  addCustomer() {
+    this.router.navigate(['/customer']);
+  }
 
   loadData() {
     this.bookingSrv.getAllCars().subscribe({
@@ -74,6 +77,13 @@ export class Dashboard implements OnInit {
       error: (err) => alert('Failed to load cars: ' + err.message),
     });
   }
+  formatCompact(value: number): string {
+  if (value >= 1_000_000_000) return 'MUR ' + (value / 1_000_000_000).toFixed(1) + 'B';
+  if (value >= 1_000_000) return 'MUR ' + (value / 1_000_000).toFixed(1) + 'M';
+  if (value >= 1_000) return 'MUR ' + (value / 1_000).toFixed(1) + 'K';
+  return 'MUR ' + value;
+}
+
 
   renderRevenueChart() {
     const ctx = document.getElementById('revenueChart') as HTMLCanvasElement;

@@ -7,8 +7,11 @@
       <button class="btn btn-primary me-2" style='background-color: #44444E;' (click)="addVehicle()">
         <i class="fa fa-car"></i> Add Vehicle
       </button>
-      <button class="btn btn-warning" style='background-color: #D3DAD9;' (click)="addBooking()">
-        <i class="fa fa-plus"></i> Add Booking
+      <button class="btn btn-primary me-2" style='background-color: #44444E; border:none;' (click)="addBooking()">
+        <i class="fa fa-book"></i> Add Booking
+      </button>
+      <button class="btn btn-primary me-2" style='background-color: #44444E; margin-left: 10px; border: none;' (click)="addCustomer()">
+        <i class="fa fa-user"></i> Add Customer
       </button>
     </div>
   </div>
@@ -36,7 +39,8 @@
     <div class="col-md-3">
       <div class="card metric-card text-center">
         <h5>Total Revenue</h5>
-        <h2>{{ totalRevenue() | currency:'MUR' }}</h2>
+       <h2>{{ formatCompact(totalRevenue()) }}</h2>
+
       </div>
     </div>
   </div>

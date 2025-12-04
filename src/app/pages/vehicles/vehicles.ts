@@ -28,6 +28,8 @@ export class Vehicles implements OnInit {
   selectedCars = signal<number[]>([]);
   searchText = signal('');
 
+    maxYear = new Date().getFullYear(); // <-- add this
+
   ngOnInit(): void {
     this.getAllCars();
   }

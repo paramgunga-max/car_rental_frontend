@@ -1,11 +1,10 @@
 <div class="customer-page">
 
-  <!-- =================== Add / Edit Customer =================== -->
+  <!-- Add / Edit Customer -->
   <section class="form-panel">
     <h2 class="section-title">{{ editingCustomerId ? 'Edit Customer' : 'Add Customer' }}</h2>
 
     <form [formGroup]="customerForm">
-
       <div class="form-row">
         <div class="form-group">
           <input type="text" placeholder="Name" formControlName="name">
@@ -13,7 +12,6 @@
             Only letters allowed
           </span>
         </div>
-
         <div class="form-group">
           <input type="text" placeholder="City" formControlName="city">
           <span class="error" *ngIf="customerForm.controls['city'].invalid && customerForm.controls['city'].touched">
@@ -29,7 +27,6 @@
             Invalid email
           </span>
         </div>
-
         <div class="form-group">
           <input type="text" placeholder="Phone" formControlName="phone">
           <span class="error" *ngIf="customerForm.controls['phone'].invalid && customerForm.controls['phone'].touched">
@@ -42,20 +39,15 @@
         <button type="button" class="btn save" (click)="saveCustomer()" [disabled]="customerForm.invalid">
           {{ editingCustomerId ? 'Update' : 'Save' }}
         </button>
-
         <button *ngIf="editingCustomerId" type="button" class="btn cancel" (click)="cancelEdit()">Cancel</button>
       </div>
-
     </form>
   </section>
 
-
-  <!-- =================== Customer List =================== -->
+  <!-- Customer List -->
   <section class="list-panel">
-
     <div class="list-header">
       <h2 class="section-title">Customer List</h2>
-
       <div class="search-wrapper">
         <input type="text" class="search-bar" placeholder="Search..." [(ngModel)]="searchQuery">
         <i class="fa fa-search search-icon"></i>
@@ -73,39 +65,33 @@
           <th class="right">Actions</th>
         </tr>
       </thead>
-
       <tbody>
         <tr *ngFor="let customer of filteredCustomers()">
-          <td>
-            <input type="checkbox"
-                   [(ngModel)]="customer.selected"
-                   (change)="onSelectionChange()" />
-          </td>
-
+          <td><input type="checkbox" [(ngModel)]="customer.selected" (change)="onSelectionChange()" /></td>
           <td>{{ customer.name }}</td>
           <td>{{ customer.city }}</td>
           <td>{{ customer.email }}</td>
           <td>{{ customer.phone }}</td>
-
           <td class="right">
-            <button class="btn edit" (click)="editCustomer(customer)"><i class="fa fa-edit"></i></button>
-            <button class="btn delete" (click)="deleteCustomer(customer.customerId)"><i class="fa fa-trash"></i></button>
+            <button class="btn btn-sm me-1" style="background-color: #d3dad9; color: #000"
+              (click)="editCustomer(customer)">
+              <i class="fa fa-edit"></i>
+            </button>
+            <button class="btn btn-sm" style="background-color: #44444e; color: #fff"
+              (click)="deleteCustomer(customer.customerId)">
+              <i class="fa fa-trash"></i>
+            </button>
           </td>
         </tr>
-
         <tr *ngIf="filteredCustomers().length === 0">
           <td colspan="6" class="no-data">No customers found</td>
         </tr>
       </tbody>
     </table>
 
-    <!-- BULK DELETE -->
-    <button class="btn delete-multi"
-            *ngIf="selectedCustomers.length > 0"
-            (click)="deleteSelected()">
+    <button class="btn delete-multi" *ngIf="selectedCustomers.length > 0" (click)="deleteSelected()">
       Delete Selected ({{ selectedCustomers.length }})
     </button>
-
   </section>
 
 </div>

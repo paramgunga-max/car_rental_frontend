@@ -13,11 +13,11 @@ import { MatIconModule } from '@angular/material/icon';
   styleUrls: ['./customer.css']
 })
 export class CustomerComponent implements OnInit {
-  
+
   customerSrv = inject(CustomerService);
+
   customerList: any[] = [];
   selectedCustomers: number[] = [];
-
   loading = false;
   editingCustomerId: number | null = null;
   searchQuery = '';
@@ -33,61 +33,76 @@ export class CustomerComponent implements OnInit {
     this.loadCustomers();
   }
 
+  // ---------------- Load Customers ----------------
   loadCustomers() {
     this.loading = true;
     this.customerSrv.getCustomers().subscribe({
       next: (res) => {
         this.customerList = res.map((c: any) => ({ ...c, selected: false }));
+        this.selectedCustomers = [];
         this.loading = false;
       },
       error: () => this.loading = false
     });
   }
 
+  // ---------------- Add / Update Customer ----------------
   saveCustomer() {
     if (this.customerForm.invalid) {
       this.customerForm.markAllAsTouched();
       return;
     }
 
-    const data = this.customerForm.value;
+    const data = { ...this.customerForm.value };
 
-    if (this.editingCustomerId) {
+    if (this.editingCustomerId !== null) {
+      // include customerId for backend validation
+      data.customerId = this.editingCustomerId;
+
       this.customerSrv.updateCustomer(this.editingCustomerId, data).subscribe({
         next: () => {
           this.resetForm();
           this.loadCustomers();
-        }
+        },
+        error: (err) => console.error('Update failed', err)
       });
     } else {
       this.customerSrv.addCustomer(data).subscribe({
         next: () => {
           this.resetForm();
           this.loadCustomers();
-        }
+        },
+        error: (err) => console.error('Add failed', err)
       });
     }
   }
 
+  // ---------------- Edit / Cancel ----------------
   editCustomer(customer: any) {
     this.editingCustomerId = customer.customerId;
-    this.customerForm.patchValue(customer);
+    this.customerForm.patchValue({
+      name: customer.name,
+      city: customer.city,
+      email: customer.email,
+      phone: customer.phone
+    });
   }
 
   cancelEdit() {
     this.resetForm();
   }
 
+  // ---------------- Delete ----------------
   deleteCustomer(id: number) {
     if (!confirm('Delete this customer?')) return;
 
     this.customerSrv.deleteCustomer(id).subscribe({
-      next: () => this.loadCustomers()
+      next: () => this.loadCustomers(),
+      error: (err) => console.error('Delete failed', err)
     });
   }
 
-  /** --------------------- MULTI SELECT LOGIC --------------------- **/
-  
+  // ---------------- Multi-Select ----------------
   toggleSelectAll(event: any) {
     const checked = event.target.checked;
     this.customerList.forEach(c => c.selected = checked);
@@ -108,20 +123,20 @@ export class CustomerComponent implements OnInit {
     if (!confirm(`Delete ${this.selectedCustomers.length} selected customers?`)) return;
 
     let completed = 0;
-
     this.selectedCustomers.forEach(id => {
       this.customerSrv.deleteCustomer(id).subscribe({
         next: () => {
           completed++;
           if (completed === this.selectedCustomers.length) {
             this.loadCustomers();
-            this.selectedCustomers = [];
           }
-        }
+        },
+        error: (err) => console.error('Delete failed', err)
       });
     });
   }
 
+  // ---------------- Search ----------------
   filteredCustomers() {
     if (!this.searchQuery) return this.customerList;
     return this.customerList.filter(c =>
@@ -131,8 +146,10 @@ export class CustomerComponent implements OnInit {
     );
   }
 
+  // ---------------- Reset Form ----------------
   resetForm() {
     this.customerForm.reset();
     this.editingCustomerId = null;
   }
+
 }

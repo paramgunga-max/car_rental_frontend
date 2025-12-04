@@ -25,18 +25,49 @@ export class Booking implements OnInit {
   totalBillAmount = signal(0);
   editing = signal(false);
 
-  unavailableDates: string[] = []; // booked dates for selected car
-  minDate: string = new Date().toISOString().split('T')[0]; // prevent past dates
+  errorMessage = signal('');
+  successMessage = signal('');
+
+  unavailableDates: string[] = [];
+  minDate: string = new Date().toISOString().split('T')[0];
 
   bookingForm: FormGroup = new FormGroup({
     bookingID: new FormControl(0),
-    customerName: new FormControl('', [Validators.required]),
-    customerCity: new FormControl(''),
-    mobilePhone: new FormControl(''),
-    email: new FormControl('', [Validators.email]),
-    carId: new FormControl('', [Validators.required]),
-    bookingDate: new FormControl('', [Validators.required]),
-    discount: new FormControl(0),
+
+    customerName: new FormControl('', [
+      Validators.required,
+      Validators.pattern(/^[A-Za-z ]+$/),
+      Validators.minLength(2)
+    ]),
+
+    customerCity: new FormControl('', [
+      Validators.required,
+      Validators.pattern(/^[A-Za-z ]+$/)
+    ]),
+
+    mobilePhone: new FormControl('', [
+      Validators.required,
+      Validators.pattern(/^[0-9]{8}$/)
+    ]),
+
+    email: new FormControl('', [
+      Validators.required,
+      Validators.email
+    ]),
+
+    carId: new FormControl('', [
+      Validators.required
+    ]),
+
+    bookingDate: new FormControl('', [
+      Validators.required
+    ]),
+
+    discount: new FormControl(0, [
+      Validators.min(0),
+      Validators.max(100),
+      Validators.pattern(/^[0-9]+$/)
+    ]),
   });
 
   @ViewChildren('inputField') inputFields!: QueryList<ElementRef>;
@@ -51,7 +82,6 @@ export class Booking implements OnInit {
     this.bookingForm.get('discount')?.valueChanges.subscribe(() => this.updateTotal());
   }
 
-  /** Fetch car list */
   getCarList() {
     this.loading.set(true);
     this.bookingSrv.getAllCars().subscribe({
@@ -64,7 +94,6 @@ export class Booking implements OnInit {
     });
   }
 
-  /** Fetch customers */
   getCustomers() {
     this.customerSrv.getCustomers().subscribe({
       next: res => this.customerList.set(res),
@@ -72,7 +101,6 @@ export class Booking implements OnInit {
     });
   }
 
-  /** Fetch bookings */
   getBookings() {
     this.loading.set(true);
     this.bookingSrv.getAllBooking().subscribe({
@@ -91,7 +119,6 @@ export class Booking implements OnInit {
     });
   }
 
-  /** Customer autocomplete */
   onCustomerSearch(value: string) {
     if (!value) {
       this.filteredCustomers.set([]);
@@ -113,7 +140,6 @@ export class Booking implements OnInit {
     this.filteredCustomers.set([]);
   }
 
-  /** Total calculation */
   updateTotal() {
     const carId = this.bookingForm.get('carId')?.value;
     const discount = Number(this.bookingForm.get('discount')?.value) || 0;
@@ -122,7 +148,6 @@ export class Booking implements OnInit {
     this.totalBillAmount.set(rate - (rate * discount) / 100);
   }
 
-  /** Update unavailable dates when car is selected */
   onCarChange(carId: any) {
     this.updateTotal();
     const bookingsForCar = this.bookingList().filter(b => b.carId == carId);
@@ -134,26 +159,27 @@ export class Booking implements OnInit {
     }
   }
 
-  /** Prevent selection of booked dates */
   onBookingDateChange(event: Event) {
     const input = event.target as HTMLInputElement;
     const selectedDate = input.value;
     if (this.unavailableDates.includes(selectedDate)) {
-      alert('This date is already booked. Please choose another date.');
+      this.errorMessage.set('This date is already booked. Please choose another date.');
       this.bookingForm.get('bookingDate')?.setValue('');
+    } else {
+      this.errorMessage.set('');
     }
   }
 
-  /** Save booking */
   onSave() {
     const formValue = { ...this.bookingForm.value, totalBillAmount: this.totalBillAmount() };
     this.bookingSrv.saveBooking(formValue).subscribe({
       next: () => {
-        alert(' Booking saved!');
+        this.successMessage.set('Booking saved successfully!');
+        this.errorMessage.set('');
         this.resetForm();
         this.getBookings();
       },
-      error: err => alert(' Failed to save booking: ' + err.message)
+      error: err => this.errorMessage.set('Failed to save booking: ' + err.message)
     });
   }
 
@@ -167,25 +193,32 @@ export class Booking implements OnInit {
     const formValue = { ...this.bookingForm.value, totalBillAmount: this.totalBillAmount() };
     this.bookingSrv.saveBooking(formValue).subscribe({
       next: () => {
-        alert(' Booking updated!');
+        this.successMessage.set('Booking updated successfully!');
+        this.errorMessage.set('');
         this.resetForm();
         this.editing.set(false);
         this.getBookings();
       },
-      error: err => alert(' Failed to update booking: ' + err.message)
+      error: err => this.errorMessage.set('Failed to update booking: ' + err.message)
     });
   }
 
   onCancel() {
     this.resetForm();
     this.editing.set(false);
+    this.errorMessage.set('');
+    this.successMessage.set('');
   }
 
   onDelete(bookingID: number) {
     if (!confirm('Are you sure?')) return;
     this.bookingSrv.deleteBooking(bookingID).subscribe({
-      next: () => this.getBookings(),
-      error: err => alert(' Failed to delete: ' + err.message)
+      next: () => {
+        this.successMessage.set('Booking deleted successfully!');
+        this.errorMessage.set('');
+        this.getBookings();
+      },
+      error: err => this.errorMessage.set('Failed to delete: ' + err.message)
     });
   }
 
@@ -195,7 +228,6 @@ export class Booking implements OnInit {
     this.unavailableDates = [];
   }
 
-  /** Arrow key navigation */
   onArrowKey(event: KeyboardEvent) {
     const inputs = this.inputFields.toArray();
     const index = inputs.findIndex(input => input.nativeElement === event.target);

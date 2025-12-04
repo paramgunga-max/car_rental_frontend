@@ -8,7 +8,7 @@
   <ng-template #bookingContent>
     <div class="row g-4">
 
-      <!-- Booking List -->
+      <!-- LEFT SIDE LIST -->
       <div class="col-lg-8">
         <div class="row g-3">
           <div class="col-md-6" *ngFor="let item of bookingList()">
@@ -24,8 +24,8 @@
                 <p>Discount: {{ item.discount }}%</p>
                 <p>Total: {{ item.totalBillAmount | currency:'MUR' }}</p>
                 <div class="d-flex justify-content-between mt-3">
-                  <button class="btn btn-edit" (click)="onEdit(item)">Edit</button>
-                  <button class="btn btn-delete" (click)="onDelete(item.bookingID)">Delete</button>
+                  <button class="btn btn-outline-secondary" (click)="onEdit(item)">Edit</button>
+                  <button class="btn btn-danger" (click)="onDelete(item.bookingID)">Delete</button>
                 </div>
               </div>
             </div>
@@ -33,61 +33,120 @@
         </div>
       </div>
 
-      <!-- Booking Form -->
+      <!-- RIGHT SIDE FORM -->
       <div class="col-lg-4">
         <div class="card booking-card">
           <div class="card-header">Add / Edit Booking</div>
           <div class="card-body">
+
+            <!-- SUCCESS -->
+            <div *ngIf="successMessage()" class="alert alert-success alert-dismissible fade show" role="alert">
+              {{ successMessage() }}
+              <button type="button" class="btn-close" (click)="successMessage.set('')"></button>
+            </div>
+
+            <!-- ERROR -->
+            <div *ngIf="errorMessage()" class="alert alert-danger alert-dismissible fade show" role="alert">
+              {{ errorMessage() }}
+              <button type="button" class="btn-close" (click)="errorMessage.set('')"></button>
+            </div>
+
             <form [formGroup]="bookingForm">
 
-              <!-- Customer Name with autocomplete -->
+              <!-- NAME -->
               <div class="mb-2 position-relative">
                 <input type="text" class="form-control" placeholder="Customer Name"
-                       formControlName="customerName" autocomplete="off"
-                       #inputField (keydown)="onArrowKey($event)">
-                <ul *ngIf="filteredCustomers().length" class="autocomplete-list">
-                  <li *ngFor="let c of filteredCustomers()" (click)="selectCustomer(c)">
+                  formControlName="customerName" autocomplete="off"
+                  #inputField (keydown)="onArrowKey($event)">
+
+                <small class="text-danger"
+                  *ngIf="bookingForm.get('customerName')?.touched && bookingForm.get('customerName')?.invalid">
+                  Name should contain alphabets only
+                </small>
+
+                <ul *ngIf="filteredCustomers().length"
+                  class="autocomplete-list list-group position-absolute w-100 z-index-10">
+                  <li class="list-group-item list-group-item-action"
+                    *ngFor="let c of filteredCustomers()"
+                    (click)="selectCustomer(c)">
                     {{ c.name }} - {{ c.city }}
                   </li>
                 </ul>
               </div>
 
+              <!-- CITY -->
               <input type="text" class="form-control mb-2" placeholder="City"
-                     formControlName="customerCity" #inputField (keydown)="onArrowKey($event)">
+                formControlName="customerCity" #inputField (keydown)="onArrowKey($event)">
+              <small class="text-danger"
+                *ngIf="bookingForm.get('customerCity')?.touched && bookingForm.get('customerCity')?.invalid">
+                City should contain alphabets only
+              </small>
 
+              <!-- MOBILE -->
               <input type="text" class="form-control mb-2" placeholder="Mobile No"
-                     formControlName="mobilePhone" #inputField (keydown)="onArrowKey($event)">
+                formControlName="mobilePhone" #inputField (keydown)="onArrowKey($event)">
+              <small class="text-danger"
+                *ngIf="bookingForm.get('mobilePhone')?.touched && bookingForm.get('mobilePhone')?.invalid">
+                Mobile number must be 8 digits
+              </small>
 
+              <!-- EMAIL -->
               <input type="email" class="form-control mb-2" placeholder="Email"
-                     formControlName="email" #inputField (keydown)="onArrowKey($event)">
+                formControlName="email" #inputField (keydown)="onArrowKey($event)">
+              <small class="text-danger"
+                *ngIf="bookingForm.get('email')?.touched && bookingForm.get('email')?.invalid">
+                Valid email is required
+              </small>
 
-              <select class="form-select mb-2" formControlName="carId" #inputField (keydown)="onArrowKey($event)">
+              <!-- CAR SELECT -->
+              <select class="form-select mb-2" formControlName="carId"
+                #inputField (keydown)="onArrowKey($event)">
                 <option value="" disabled hidden>Select Car</option>
-                <option *ngFor="let car of carList()" [value]="car.carId">{{ car.brand }} ({{ car.regNo }})</option>
+                <option *ngFor="let car of carList()" [value]="car.carId">
+                  {{ car.brand }} ({{ car.regNo }})
+                </option>
               </select>
+              <small class="text-danger"
+                *ngIf="bookingForm.get('carId')?.touched && bookingForm.get('carId')?.invalid">
+                Please select a car
+              </small>
 
+              <!-- DATE -->
               <input type="date" class="form-control mb-2" formControlName="bookingDate"
-                     [min]="minDate" #inputField (keydown)="onArrowKey($event)" (change)="onBookingDateChange($event)">
+                [min]="minDate" #inputField (keydown)="onArrowKey($event)"
+                (change)="onBookingDateChange($event)">
+              <small class="text-danger"
+                *ngIf="bookingForm.get('bookingDate')?.touched && bookingForm.get('bookingDate')?.invalid">
+                Booking date is required
+              </small>
 
               <small class="text-danger d-block mb-2">
                 Booked Dates: {{ unavailableDates.join(', ') }}
               </small>
 
+              <!-- DISCOUNT -->
               <input type="number" class="form-control mb-2" placeholder="Discount %"
-                     formControlName="discount" #inputField (keydown)="onArrowKey($event)">
+                formControlName="discount" #inputField (keydown)="onArrowKey($event)">
+              <small class="text-danger"
+                *ngIf="bookingForm.get('discount')?.touched && bookingForm.get('discount')?.invalid">
+                Discount must be a number between 0 and 100
+              </small>
 
-              <input type="text" class="form-control mb-2" [value]="totalBillAmount() | currency:'MUR'" readonly>
+              <!-- TOTAL -->
+              <input type="text" class="form-control mb-2"
+                [value]="totalBillAmount() | currency:'MUR'" readonly>
 
               <div *ngIf="!editing(); else editButtons">
-                <button type="button" class="btn btn-primary w-100"
-                        (click)="onSave()" [disabled]="bookingForm.invalid">Save Booking</button>
+                <button type="button" class="btn btn-primary w-100" 
+                  (click)="onSave()" [disabled]="bookingForm.invalid">Save Booking</button>
               </div>
 
               <ng-template #editButtons>
                 <div class="d-flex gap-2">
                   <button type="button" class="btn btn-success flex-grow-1"
-                          (click)="onUpdate()" [disabled]="bookingForm.invalid">Update</button>
-                  <button type="button" class="btn btn-secondary flex-grow-1" (click)="onCancel()">Cancel</button>
+                    (click)="onUpdate()" [disabled]="bookingForm.invalid">Update</button>
+                  <button type="button" class="btn btn-secondary flex-grow-1"
+                    (click)="onCancel()">Cancel</button>
                 </div>
               </ng-template>
 
@@ -95,7 +154,7 @@
           </div>
         </div>
       </div>
-      
+
     </div>
   </ng-template>
 </div>
